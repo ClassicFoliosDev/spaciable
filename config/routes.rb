@@ -439,6 +439,17 @@ Rails.application.routes.draw do
       end
     end
 
+    namespace :automation do
+      scope module: :v1, constraints: ApiConstraints.new(version: 1, default: true) do
+        resources :finishes, only: [:index, :create]
+          get "/find", to: "finishes#find"
+
+        resources :finish_types, only: [:index, :create]
+        resources :finish_categories, only: [:index]
+        resources :developers, only: [:index]
+      end
+    end
+
     namespace :resident do
       scope module: :v1, constraints: ApiConstraints.new(version: 1, default: true) do
         resources :meta, only: [:index]
