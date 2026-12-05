@@ -6,7 +6,6 @@ module Api
       class DevelopersController < Api::Automation::AutomationController
 
         def index
-          #render json: Developer.all.pluck("id", "company_name")
           render json: Developer.all.to_json(only: [:id, :company_name])
         end
       end

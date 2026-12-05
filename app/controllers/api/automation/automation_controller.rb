@@ -5,7 +5,7 @@ module Api
   module Automation
     class AutomationController < ActionController::Base
       before_action -> { doorkeeper_authorize! :admin }
-      before_action :sign_user_in, only: %i[create]
+      before_action :sign_user_in
 
       respond_to :json
 
