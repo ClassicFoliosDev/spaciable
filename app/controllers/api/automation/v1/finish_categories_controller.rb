@@ -4,10 +4,14 @@ module Api
   module Automation
     module V1
       class FinishCategoriesController < Api::Automation::AutomationController
-        load_and_authorize_resource :finish_category
+        load_and_authorize_resource :finish_category, except: %i[category]
 
         def index
           render json: FinishCategory.all
+        end
+
+        def show
+          render json: @finish_category, status: 200
         end
 
         def create
@@ -23,6 +27,15 @@ module Api
             render json: @finish_category
           else
             render json: @finish_category.errors.messages, status: 400
+          end
+        end
+
+        def category
+          categories = FinishCategory.where("lower(name) = ?", params["name"].downcase)
+          if categories.count.positive?
+            render json: categories.first
+          else
+            render json: {}, status: 404
           end
         end
 

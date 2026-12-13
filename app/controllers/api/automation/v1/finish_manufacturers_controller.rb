@@ -4,10 +4,14 @@ module Api
   module Automation
     module V1
       class FinishManufacturersController < Api::Automation::AutomationController
-        load_and_authorize_resource :finish_manufacturer
+        load_and_authorize_resource :finish_manufacturer,  except: %i[manufacturer]
 
         def index
           render json: FinishManufacturer.all, include: [:finish_types]
+        end
+
+        def show
+          render json: @finish_manufacturer, status: 200
         end
 
         def create
@@ -23,6 +27,15 @@ module Api
             render json: @finish_manufacturer, include: [:finish_types]
           else
             render json: @finish_manufacturer.errors.messages, status: 400
+          end
+        end
+
+        def manufacturer
+          manufacturers = FinishManufacturer.where("lower(name) = ?", params["name"].downcase)
+          if manufacturers.count.positive?
+            render json: manufacturers.first, include: [:finish_types]
+          else
+            render json: {}, status: 404
           end
         end
 

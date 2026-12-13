@@ -441,13 +441,42 @@ Rails.application.routes.draw do
 
     namespace :automation do
       scope module: :v1, constraints: ApiConstraints.new(version: 1, default: true) do
-        resources :finishes, only: [:index, :show, :create]
-          get "/find", to: "finishes#find"
 
-        resources :finish_types, only: [:index, :create, :update]
-        resources :finish_categories, only: [:index, :create, :update]
-        resources :finish_manufacturers, only: [:index, :create, :update]
-        resources :developers, only: [:index]
+        get "finishes/finish", to: "finishes#finish"
+        resources :finishes, only: [:index, :show, :create]
+
+        get "finish_types/type", to: "finish_types#find"
+        resources :finish_types, only: [:index, :create, :update, :show]
+
+        get "finish_categories/category", to: "finish_categories#category"
+        resources :finish_categories, only: [:index, :create, :update, :show]     
+
+        get "finish_manufacturers/manufacturer", to: "finish_manufacturers#manufacturer"
+        resources :finish_manufacturers, only: [:index, :create, :update, :show]
+
+        get "appliances/appliance", to: "appliances#appliance"
+        resources :appliances, only: [:index, :show, :create, :update]
+
+        get "appliance_categories/category", to: "appliance_categories#category"
+        resources :appliance_categories, only: [:index, :create, :update, :show]
+
+        get "appliance_manufacturers/manufacturer", to: "appliance_manufacturers#manufacturer"
+        resources :appliance_manufacturers, only: [:index, :create, :update, :show]     
+
+        get "developers/developer", to: "developers#developer"  
+        resources :developers, only: [:index, :show]
+
+        get "plots/plot", to: "plots#plot"  
+        resources :plots, only: [:show] do
+          get "rooms/room", to: "plots/rooms#room"  
+          resources :rooms, controller: "plots/rooms" do
+            delete "finishes_rooms", to: "plots/rooms/finishes_rooms#destroy"
+            resources :finishes_rooms, controller: "plots/rooms/finishes_rooms", only: [:index, :create]
+            delete "appliances_rooms", to: "plots/rooms/appliances_rooms#destroy"
+            resources :appliances_rooms, controller: "plots/rooms/appliances_rooms", only: [:index, :create]
+          end
+        end
+
       end
     end
 
