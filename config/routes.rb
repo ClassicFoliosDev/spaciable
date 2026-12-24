@@ -443,7 +443,7 @@ Rails.application.routes.draw do
       scope module: :v1, constraints: ApiConstraints.new(version: 1, default: true) do
 
         get "finishes/finish", to: "finishes#finish"
-        resources :finishes, only: [:index, :show, :create]
+        resources :finishes, only: [:index, :show, :create, :update]
 
         get "finish_types/type", to: "finish_types#find"
         resources :finish_types, only: [:index, :create, :update, :show]

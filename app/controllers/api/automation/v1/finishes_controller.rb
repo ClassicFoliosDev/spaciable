@@ -23,6 +23,14 @@ module Api
           end
         end
 
+       def update
+          if @finish.update(finish_params)
+            render json: @finish,include: [:finish_category, :finish_type, :finish_manufacturer]
+          else
+            render json: @finish.errors.messages, status: 400
+         end
+       end
+
        def finish
           finishes = Finish.where("lower(name) = ?", params["name"].downcase)
           if finishes.count.positive?

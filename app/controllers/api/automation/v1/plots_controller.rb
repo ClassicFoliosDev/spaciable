@@ -14,15 +14,15 @@ module Api
           if params["division_name"]
             plots = Plot.joins(:developer, :development, :division)
                         .where("lower(number) = ?", params["plot_num"].downcase)
-                        .where("lower(developers.company_name) = ?", params["developer_name"])
-                        .where("lower(divisions.division_name) = ?", params["division_name"])
-                        .where("lower(developments.name) = ?", params["developent_name"])
+                        .where("lower(developers.company_name) = ?", params["developer_name"].downcase)
+                        .where("lower(divisions.division_name) = ?", params["division_name"].downcase)
+                        .where("lower(developments.name) = ?", params["development_name"].downcase)
           else
             plots = Plot.joins(:developer, :development)
                         .where(plots: { division_id: nil} )
                         .where("lower(number) = ?", params["plot_num"].downcase)
-                        .where("lower(developers.company_name) = ?", params["developer_name"])
-                        .where("lower(developments.name) = ?", params["developent_name"])
+                        .where("lower(developers.company_name) = ?", params["developer_name"].downcase)
+                        .where("lower(developments.name) = ?", params["development_name"].downcase)
           end
 
           if plots.one?

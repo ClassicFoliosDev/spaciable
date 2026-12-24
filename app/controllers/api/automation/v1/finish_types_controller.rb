@@ -22,6 +22,14 @@ module Api
           end
         end
 
+        def update
+          if @finish_type.update(finish_type_params)
+            render json: @finish_type, include: [:finish_categories, :finish_manufacturers]
+          else
+            render json: @finish_type.errors.messages, status: 400
+          end
+        end
+
         def find
           finish_types = FinishType.where("lower(name) = ?", params["name"].downcase)
           if finish_types.count.positive?
