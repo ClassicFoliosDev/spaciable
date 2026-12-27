@@ -7,18 +7,18 @@ module Api
         load_and_authorize_resource :appliance, except: %i[appliance]
 
         def index
-          render json: Appliance.all, include: [:appliance_category, :appliance_manufacturer]
+          render json: Appliance.all, include: %i[appliance_category appliance_manufacturer]
         end
 
         def show
-          render json: @appliance, include: [:appliance_category, :appliance_manufacturer]
+          render json: @appliance, include: %i[appliance_category appliance_manufacturer]
         end
 
         def create
           if @appliance.save
-            render json: @appliance, include: [:appliance_category, :appliance_manufacturer]
+            render json: @appliance, include: %i[appliance_category appliance_manufacturer]
           else
-            render json: @appliance.errors.messages, status: 400
+            render json: @appliance.errors.messages, status: :bad_request
           end
         end
 
@@ -26,22 +26,22 @@ module Api
           if @appliance.update(appliance_params)
             render json: @appliance
           else
-            render json: @appliance.errors.messages, status: 400
+            render json: @appliance.errors.messages, status: :bad_request
           end
         end
 
-       def appliance
+        def appliance
           appliances = Appliance.joins(:appliance_manufacturer)
                                 .where("lower(model_num) = ?", params["model_num"].downcase)
-                                .where("lower(appliance_manufacturers.name) = ?", params["manufacturer_name"])
+                                .where("lower(appliance_manufacturers.name) = ?",
+                                       params["manufacturer_name"])
 
           if appliances.count.positive?
-            render json: appliances.first, include: [:appliance_category, :appliance_manufacturer]
+            render json: appliances.first, include: %i[appliance_category appliance_manufacturer]
           else
-            render json: {}, status: 404
+            render json: {}, status: :not_found
           end
         end
-
 
         # Never trust parameters from the scary internet, only allow the white list through.
         def appliance_params

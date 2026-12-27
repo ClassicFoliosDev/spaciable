@@ -20,7 +20,7 @@ module Api
               if @appliance_room.save
                 render json: @appliance_room
               else
-                render json: @appliance_room.errors.messages, status: 400
+                render json: @appliance_room.errors.messages, status: :bad_request
               end
             end
 
@@ -28,13 +28,13 @@ module Api
               appliance_rooms = @room.appliance_rooms.where(appliance_id: params["appliance_id"])
               if appliance_rooms.one?
                 appliance_rooms.first.destroy
-                render json: {}, status: 200
+                render json: {}, status: :ok
               else
-                render json: @appliance_rooms.errors
+                render json: @appliance_rooms.errors, status: :bad_request
               end
             end
 
-             # Never trust parameters from the scary internet, only allow the white list through.
+            # Never trust parameters from the scary internet, only allow the white list through.
             def finish_room_params
               params.require(:finish_room).permit(
                 :appliance_id

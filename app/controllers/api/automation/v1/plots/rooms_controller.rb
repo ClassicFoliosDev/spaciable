@@ -10,23 +10,23 @@ module Api
           load_and_authorize_resource :room, except: %i[edit update destroy room]
 
           def index
-            render json: @plot.rooms, include: [:appliances, :finishes]
+            render json: @plot.rooms, include: %i[appliances finishes]
           end
 
           def create
             @room = @plot.plot_rooms.build(@room.attributes)
             if @room.save
-              render json: @room, include: [:appliances, :finishes]
+              render json: @room, include: %i[appliances finishes]
             else
-              render json: @room.errors.messages, status: 400
+              render json: @room.errors.messages, status: :bad_request
             end
           end
 
           def update
             if @room.update(room_params)
-              render json: @room, include: [:appliances, :finishes]
+              render json: @room, include: %i[appliances finishes]
             else
-              render json: @room.errors.messages, status: 400
+              render json: @room.errors.messages, status: :bad_request
             end
           end
 
@@ -43,9 +43,9 @@ module Api
             rooms = @plot.rooms.where("lower(name) = ?", params["name"].downcase)
 
             if rooms.one?
-              render json: rooms.first, include: [:appliances, :finishes]
+              render json: rooms.first, include: %i[appliances finishes]
             else
-              render json: {}, status: 404
+              render json: {}, status: :not_found
             end
           end
 
@@ -58,9 +58,8 @@ module Api
           end
 
           def set_parent
-           @parent = @plot
+            @parent = @plot
           end
-
         end
       end
     end

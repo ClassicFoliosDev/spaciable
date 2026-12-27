@@ -4,21 +4,21 @@ module Api
   module Automation
     module V1
       class ApplianceCategoriesController < Api::Automation::AutomationController
-        load_and_authorize_resource :appliance_category,  except: %i[category]
+        load_and_authorize_resource :appliance_category, except: %i[category]
 
         def index
           render json: ApplianceCategory.all
         end
 
         def show
-          render json: @appliance_category, status: 200
+          render json: @appliance_category, status: :ok
         end
 
         def create
           if @appliance_category.save
             render json: @appliance_category
           else
-            render json: @appliance_category.errors.messages, status: 400
+            render json: @appliance_category.errors.messages, status: :bad_request
           end
         end
 
@@ -26,7 +26,7 @@ module Api
           if @appliance_category.update(appliance_category_params)
             render json: @appliance_category
           else
-            render json: @appliance_category.errors.messages, status: 400
+            render json: @appliance_category.errors.messages, status: :bad_request
           end
         end
 
@@ -35,7 +35,7 @@ module Api
           if categories.count.positive?
             render json: categories.first
           else
-            render json: {}, status: 404
+            render json: {}, status: :not_found
           end
         end
 

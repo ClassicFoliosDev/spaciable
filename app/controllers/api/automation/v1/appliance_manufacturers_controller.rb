@@ -4,21 +4,21 @@ module Api
   module Automation
     module V1
       class ApplianceManufacturersController < Api::Automation::AutomationController
-        load_and_authorize_resource :appliance_manufacturer,  except: %i[manufacturer]
+        load_and_authorize_resource :appliance_manufacturer, except: %i[manufacturer]
 
         def index
           render json: ApplianceManufacturer.all
         end
 
         def show
-          render json: @appliance_manufacturer, status: 200
+          render json: @appliance_manufacturer, status: :ok
         end
 
         def create
           if @appliance_manufacturer.save
             render json: @appliance_manufacturer
           else
-            render json: @appliance_manufacturer.errors.messages, status: 400
+            render json: @appliance_manufacturer.errors.messages, status: :bad_request
           end
         end
 
@@ -26,7 +26,7 @@ module Api
           if @appliance_manufacturer.update(appliance_manufacturer_params)
             render json: @appliance_manufacturer
           else
-            render json: @appliance_manufacturer.errors.messages, status: 400
+            render json: @appliance_manufacturer.errors.messages, status: :bad_request
           end
         end
 
@@ -35,7 +35,7 @@ module Api
           if manufacturers.count.positive?
             render json: manufacturers.first
           else
-            render json: {}, status: 404
+            render json: {}, status: :not_found
           end
         end
 

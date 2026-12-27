@@ -7,32 +7,39 @@ module Api
         load_and_authorize_resource :plot, except: %i[plot]
 
         def show
-          render json: @plot, include: [:rooms]
+          render json: @plot, include: %i[rooms]
         end
 
+        # rubocop:disable Metrics/AbcSize, Metrics/MethodLength, Style/ConditionalAssignment
         def plot
           if params["division_name"]
             plots = Plot.joins(:developer, :development, :division)
-                        .where("lower(number) = ?", params["plot_num"].downcase)
-                        .where("lower(developers.company_name) = ?", params["developer_name"].downcase)
-                        .where("lower(divisions.division_name) = ?", params["division_name"].downcase)
-                        .where("lower(developments.name) = ?", params["development_name"].downcase)
+                        .where("lower(number) = ?",
+                               params["plot_num"].downcase)
+                        .where("lower(developers.company_name) = ?",
+                               params["developer_name"].downcase)
+                        .where("lower(divisions.division_name) = ?",
+                               params["division_name"].downcase)
+                        .where("lower(developments.name) = ?",
+                               params["development_name"].downcase)
           else
             plots = Plot.joins(:developer, :development)
-                        .where(plots: { division_id: nil} )
-                        .where("lower(number) = ?", params["plot_num"].downcase)
-                        .where("lower(developers.company_name) = ?", params["developer_name"].downcase)
-                        .where("lower(developments.name) = ?", params["development_name"].downcase)
+                        .where(plots: { division_id: nil })
+                        .where("lower(number) = ?",
+                               params["plot_num"].downcase)
+                        .where("lower(developers.company_name) = ?",
+                               params["developer_name"].downcase)
+                        .where("lower(developments.name) = ?",
+                               params["development_name"].downcase)
           end
 
           if plots.one?
-            render json: plots.first, include: [:rooms]
+            render json: plots.first, include: %i[rooms]
           else
-            render json: {}, status: 404
+            render json: {}, status: :not_found
           end
-
         end
-
+        # rubocop:enable Metrics/AbcSize, Metrics/MethodLength, Style/ConditionalAssignment
       end
     end
   end

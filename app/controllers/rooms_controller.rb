@@ -21,7 +21,6 @@ class RoomsController < ApplicationController
   end
 
   def new
-    byebug
     @room.build_finishes
     @room.build_appliances
   end
@@ -49,7 +48,6 @@ class RoomsController < ApplicationController
   end
 
   def create
-    byebug
     if @room.save
       notice = t(
         "controller.success.create",

@@ -5,41 +5,41 @@ module Api
     module V1
       class FinishesController < Api::Automation::AutomationController
         load_and_authorize_resource :finish, except: %i[finish]
-        FinishParams = [:id, :name, :description, :finish_category_id, :finish_type_id, :finish_manufacturer_id]
 
         def index
-          render json: Finish.all, include: [:finish_category, :finish_type, :finish_manufacturer]
+          render json: Finish.all, include: %i[finish_category finish_type finish_manufacturer]
         end
 
         def show
-          render json: @finish, include: [:finish_category, :finish_type, :finish_manufacturer]
+          render json: @finish, include: %i[finish_category finish_type finish_manufacturer]
         end
 
         def create
           if @finish.save
-            render json: @finish,include: [:finish_category, :finish_type, :finish_manufacturer]
+            render json: @finish, include: %i[finish_category finish_type finish_manufacturer]
           else
-            render json: @finish.errors.messages, status: 400
+            render json: @finish.errors.messages, status: :bad_request
           end
         end
 
-       def update
+        def update
           if @finish.update(finish_params)
-            render json: @finish,include: [:finish_category, :finish_type, :finish_manufacturer]
+            render json: @finish, include: %i[finish_category finish_type finish_manufacturer]
           else
-            render json: @finish.errors.messages, status: 400
-         end
-       end
+            render json: @finish.errors.messages, status: :bad_request
+          end
+        end
 
-       def finish
+        def finish
           finishes = Finish.where("lower(name) = ?", params["name"].downcase)
           if finishes.count.positive?
-            render json: finishes.first, include: [:finish_category, :finish_type, :finish_manufacturer]
+            render json: finishes.first, include: %i[finish_category
+                                                     finish_type
+                                                     finish_manufacturer]
           else
-            render json: {}, status: 404
+            render json: {}, status: :not_found
           end
         end
-
 
         # Never trust parameters from the scary internet, only allow the white list through.
         def finish_params

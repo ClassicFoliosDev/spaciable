@@ -11,14 +11,14 @@ module Api
         end
 
         def show
-          render json: @finish_category, status: 200
+          render json: @finish_category, status: :ok
         end
 
         def create
           if @finish_category.save
             render json: @finish_category
           else
-            render json: @finish_category.errors.messages, status: 400
+            render json: @finish_category.errors.messages, status: :bad_request
           end
         end
 
@@ -26,7 +26,7 @@ module Api
           if @finish_category.update(finish_category_params)
             render json: @finish_category
           else
-            render json: @finish_category.errors.messages, status: 400
+            render json: @finish_category.errors.messages, status: :bad_request
           end
         end
 
@@ -35,11 +35,11 @@ module Api
           if categories.count.positive?
             render json: categories.first
           else
-            render json: {}, status: 404
+            render json: {}, status: :not_found
           end
         end
 
-         # Never trust parameters from the scary internet, only allow the white list through.
+        # Never trust parameters from the scary internet, only allow the white list through.
         def finish_category_params
           params.require(:finish_category).permit(
             :name

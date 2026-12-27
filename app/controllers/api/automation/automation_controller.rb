@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-# rubocop:disable Rails/LexicallyScopedActionFilter
 module Api
   module Automation
     class AutomationController < ActionController::Base
@@ -15,8 +14,6 @@ module Api
         sign_in(doorkeeper_token.resource)
         RequestStore.store[:current_user] = current_user
       end
-
     end
   end
 end
-# rubocop:enable Rails/LexicallyScopedActionFilter
