@@ -9,11 +9,11 @@ module Api
           load_and_authorize_resource :development, except: %i[index development]
 
           def index
-            render json: @developer.all_developments
+            render json: @developer.all_developments, include: %i[address material_info phases unit_types]
           end
 
           def show
-            render json: @development, include: %i[address material_info]
+            render json: @development, include: %i[address material_info phases unit_types]
           end
 
           def create
@@ -43,7 +43,7 @@ module Api
 
             @development.developer = @developer
             if @development.update(development_params)
-              render json: @development, include: %i[address material_info]
+              render json: @development, include: %i[address material_info phases unit_types]
             else
               render json: @development.errors.messages, status: :bad_request
             end

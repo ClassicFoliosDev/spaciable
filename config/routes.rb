@@ -469,6 +469,12 @@ Rails.application.routes.draw do
           resources :developments, controller: "developers/developments"
         end
 
+        get "developments/development", to: "developments#development"  
+        resources :developments, only: [:index, :show] do
+          resources :phases, controller: "developments/phases"
+          resources :unit_types, controller: "developments/unit_types"
+        end
+
         get "plots/plot", to: "plots#plot"  
         resources :plots, only: [:show] do
           get "rooms/room", to: "plots/rooms#room"  
