@@ -464,7 +464,10 @@ Rails.application.routes.draw do
         resources :appliance_manufacturers, only: [:index, :create, :update, :show]     
 
         get "developers/developer", to: "developers#developer"  
-        resources :developers, only: [:index, :show]
+        resources :developers, only: [:index, :show] do
+          get "developments/development", to: "developers/developments#development"  
+          resources :developments, controller: "developers/developments"
+        end
 
         get "plots/plot", to: "plots#plot"  
         resources :plots, only: [:show] do
